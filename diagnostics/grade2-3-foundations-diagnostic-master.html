@@ -381,7 +381,7 @@ p{margin:6px 0}
 <div class="slide" data-slide="9">
 <span class="sectiontag tag-read">Sight Words</span>
 <h2>👀 Instant Word Check</h2>
-<p style="margin-bottom:14px">Point to each word. Does she recognize it right away, without sounding it out?</p>
+<p style="margin-bottom:14px">Point to each word. Does the student recognize it right away, without sounding it out?</p>
 <div class="swgrid">
   <div class="swcard"><div class="swword">said</div><div class="swbtns noprint"><button class="swbtn" data-sw="w1" data-val="yes">✓</button><button class="swbtn" data-sw="w1" data-val="no">✗</button></div></div>
   <div class="swcard"><div class="swword">was</div><div class="swbtns noprint"><button class="swbtn" data-sw="w2" data-val="yes">✓</button><button class="swbtn" data-sw="w2" data-val="no">✗</button></div></div>
@@ -840,6 +840,7 @@ p{margin:6px 0}
   <div id="skillBreakdown"></div>
   <h3>Recommendations</h3>
   <div id="recommendations"></div>
+  <div id="kceSendStatus" class="rec noprint" style="margin-top:18px"></div>
   <div class="emailbox noprint">
     <strong>📧 Send this report to a parent</strong>
     <p style="font-size:.85rem;color:#555;margin-top:4px">This opens a ready-to-go email in your own mail app with the summary filled in — you review it before it sends, nothing goes out automatically.</p>
@@ -1102,9 +1103,9 @@ function buildReport(){
   const recText = {
     'Phonics': {low: 'Go back to basics: short vs. long vowels and blending syllables one sound at a time before layering on harder words.', mid: 'Getting there \u2014 more practice blending multi-syllable words and vowel patterns will help this click.', strong: 'Strong phonics foundation \u2014 ready for more advanced decoding work.'},
     'Place Value & Rounding': {low: 'Use physical base-ten blocks or drawings to rebuild what each digit position actually represents before returning to rounding.', mid: 'Understands the basics but needs more reps, especially with rounding rules.', strong: 'Place value and rounding are solid.'},
-    'Comparing & Ordering': {low: 'Practice comparing two numbers at a time with visual models before asking her to order three or more.', mid: 'Can compare pairs of numbers but ordering multiple numbers needs more practice.', strong: 'Comparing and ordering numbers is solid.'},
-    'Addition & Subtraction (Regrouping)': {low: 'This is likely the core gap \u2014 she needs hands-on regrouping practice (base-ten blocks, drawing it out) before more worksheets.', mid: 'Getting the mechanics but still inconsistent \u2014 more practice with carrying and borrowing.', strong: 'Regrouping addition and subtraction are solid.'},
-    'Word Problems & Estimation': {low: 'Struggles translating a story into the right operation \u2014 try having her explain out loud what the problem is asking before solving.', mid: 'Can solve when the operation is clear but needs practice identifying which operation a word problem calls for.', strong: 'Word problems and estimation are solid.'},
+    'Comparing & Ordering': {low: 'Practice comparing two numbers at a time with visual models before asking the student to order three or more.', mid: 'Can compare pairs of numbers but ordering multiple numbers needs more practice.', strong: 'Comparing and ordering numbers is solid.'},
+    'Addition & Subtraction (Regrouping)': {low: 'This is likely the core gap \u2014 the student needs hands-on regrouping practice (base-ten blocks, drawing it out) before more worksheets.', mid: 'Getting the mechanics but still inconsistent \u2014 more practice with carrying and borrowing.', strong: 'Regrouping addition and subtraction are solid.'},
+    'Word Problems & Estimation': {low: 'Struggles translating a story into the right operation \u2014 try having the student explain out loud what the problem is asking before solving.', mid: 'Can solve when the operation is clear but needs practice identifying which operation a word problem calls for.', strong: 'Word problems and estimation are solid.'},
     'Story Elements (Character/Setting)': {low: 'Needs explicit practice identifying who and where in a story before moving to harder comprehension skills.', mid: 'Can usually identify character and setting with some support.', strong: 'Identifies character and setting reliably.'},
     'Plot & Conflict': {low: 'Struggles to identify the problem/solution structure of a story \u2014 this often ties back to needing stronger sequencing skills first.', mid: 'Getting the idea of conflict but needs more practice pinpointing the resolution.', strong: 'Understands plot and conflict well.'},
     'Sequencing': {low: 'Needs more explicit practice with story order \u2014 first/next/then/last \u2014 using very short, simple stories.', mid: 'Generally tracks order but stumbles on non-obvious sequences.', strong: 'Sequencing is a strength.'},
@@ -1144,6 +1145,7 @@ function buildReport(){
   document.getElementById('skillBreakdown').innerHTML = skillHtml;
   document.getElementById('recommendations').innerHTML = recHtml;
   lastReportSummary = emailBody;
+  sendToKCE(fluSummaryText, swSummaryText);
 }
 
 document.getElementById('emailReportBtn').addEventListener('click', function(){
@@ -1179,6 +1181,39 @@ function fallbackCopy(text, done){
   ta.select();
   try { document.execCommand('copy'); done(); } catch(e) {}
   document.body.removeChild(ta);
+}
+
+const KCE_FORMSPREE = 'https://formspree.io/f/mbglnqqp';
+let lastSentReport = '';
+function sendToKCE(fluSummaryText, swSummaryText){
+  const box = document.getElementById('kceSendStatus');
+  if (!lastReportSummary || lastReportSummary === lastSentReport){ return; }
+  const name = state.studentName || 'Student';
+  const snapshot = lastReportSummary;
+  lastSentReport = snapshot;
+  const log = [];
+  Object.keys(state.fluency).forEach(k=>{ log.push('Read aloud '+k+': '+(state.fluency[k]==='yes'?'read smoothly':'needed support')); });
+  Object.keys(state.sightWords).forEach(k=>{ log.push('Sight word '+k+': '+(state.sightWords[k]==='yes'?'known':'not yet')); });
+  Object.keys(state.answers).forEach(k=>{ log.push(k+': '+(state.answers[k]?'correct':'WRONG')); });
+  Object.keys(state.sort).forEach(k=>{ log.push('sort '+k+': '+(state.sort[k]?'correct':'WRONG')); });
+  const p = {
+    _subject: 'KCE Diagnostic (Grades 2\u20133) \u2014 ' + name,
+    student: name,
+    diagnostic: 'Grade 2\u20133 Foundations Diagnostic',
+    submitted: new Date().toLocaleString('en-US',{timeZone:'America/New_York'})+' ET',
+    reading_fluency: fluSummaryText,
+    sight_words: swSummaryText,
+    report: snapshot,
+    answer_log: log.join('\n')
+  };
+  box.innerHTML = 'Sending results to KingCretot Experience\u2026';
+  fetch(KCE_FORMSPREE,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)})
+  .then(function(r){ if(!r.ok) throw 0; box.innerHTML = '<strong>\u2705 Results sent to KingCretot Experience.</strong>'; })
+  .catch(function(){
+    lastSentReport = '';
+    box.innerHTML = '<strong style="color:#D14545">The results did not send.</strong> Check the internet connection, then <button class="btn btn-email" id="kceResendBtn" style="margin-left:6px">Send again</button>';
+    document.getElementById('kceResendBtn').addEventListener('click', function(){ sendToKCE(fluSummaryText, swSummaryText); });
+  });
 }
 
 buildDots();
