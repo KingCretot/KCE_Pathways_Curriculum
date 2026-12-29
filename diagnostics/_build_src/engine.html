@@ -1,0 +1,150 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>KCE — %%TITLE%%</title><style>
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Georgia,'Times New Roman',serif;background:#f4f1ea;color:#1a1a1a;display:flex;flex-direction:column;min-height:100vh}
+.masthead{background:#0A1F3D;padding:14px 28px;display:flex;align-items:center;gap:14px}
+.kc{border:2px solid #C9A84C;padding:3px 8px}.kc span{display:block;border:1px solid #C9A84C;padding:2px 7px;color:#C9A84C;font-weight:bold;font-size:15px;letter-spacing:2px}
+.wm{color:#C9A84C;font-size:19px}.tg{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:10px;letter-spacing:3px;margin-top:3px}
+.tg .e{color:#0047BA}.tg .m{color:#C9A84C}.tg .x{color:#DB2F30}
+.mtitle{margin-left:auto;color:#fff;font-size:14px;text-align:right}
+.tricolor{height:5px;display:flex}.tricolor div{flex:1}
+main{flex:1;display:flex;justify-content:center;padding:26px 16px}
+.card{background:#fff;width:100%;max-width:820px;border:1px solid #e0dcd0;padding:30px 34px;display:flex;flex-direction:column}
+.prog{display:flex;align-items:center;gap:12px;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#5a6170;margin-bottom:18px}
+.bar{flex:1;height:7px;background:#ece7da}.bar i{display:block;height:100%;background:#C9A84C;width:0}
+.sec{font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:11.5px;letter-spacing:2px;text-transform:uppercase;color:#0047BA;margin-bottom:8px}
+h1{color:#0A1F3D;font-size:28px;margin:0 0 10px}
+h2{color:#0A1F3D;font-size:24px;font-weight:normal;margin:0 0 18px;line-height:1.35}
+p.lead{font-size:18px;line-height:1.55}
+.passage{background:#faf8f2;border-left:4px solid #C9A84C;padding:14px 18px;font-size:18px;line-height:1.7;margin-bottom:18px;}
+.passage b{display:block;color:#0A1F3D;margin-bottom:6px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices.one{grid-template-columns:1fr}
+.ch{border:2px solid #d8d2c2;background:#fff;padding:14px 16px;font-family:Georgia,serif;font-size:20px;text-align:left;cursor:pointer;color:#1a1a1a;display:flex;gap:12px;align-items:center}
+.ch .k{flex:none;width:28px;height:28px;border:2px solid #0A1F3D;border-radius:50%;display:grid;place-items:center;font-family:Arial,sans-serif;font-weight:bold;font-size:13px;color:#0A1F3D}
+.ch:hover{border-color:#C9A84C}
+.ch.sel{border-color:#0A1F3D;background:#fdf8ec}.ch.sel .k{background:#0A1F3D;color:#C9A84C}
+.listen{align-self:flex-start;background:#0047BA;color:#fff;border:none;padding:12px 20px;font-family:Georgia,serif;font-size:17px;cursor:pointer;margin-bottom:18px}
+.listen:disabled{opacity:.5}
+.amsg{font-size:13px;color:#DB2F30;margin:-10px 0 14px}
+.fig{display:flex;justify-content:center;margin:0 0 18px}
+textarea,input[type=text]{width:100%;border:2px solid #d8d2c2;padding:12px 14px;font-family:Georgia,serif;font-size:16px}
+textarea{min-height:200px;line-height:1.6}
+.wc{font-family:Arial,sans-serif;font-size:12px;color:#5a6170;margin-top:6px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:24px}
+.nav button{font-family:Georgia,serif;font-size:16px;padding:12px 26px;cursor:pointer;border:none}
+.back{background:#fff;border:2px solid #d8d2c2!important;color:#0A1F3D}
+.next{background:#0A1F3D;color:#fff}
+.go{background:#C9A84C;color:#0A1F3D;font-weight:bold}
+.hide{visibility:hidden}
+.note{font-size:13.5px;color:#5a6170}
+footer{background:#0A1F3D;color:#cfd6e4;font-size:11px;text-align:center;padding:10px}
+@media(max-width:620px){.choices{grid-template-columns:1fr}.card{padding:22px 18px}.mtitle{display:none}}
+
+.readme{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;background:#0047BA;color:#fff;border:none;border-radius:40px;padding:14px 26px 14px 16px;font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:19px;cursor:pointer;margin:0 0 16px;box-shadow:0 3px 0 #0A1F3D}
+.readme .ic{width:42px;height:42px;border-radius:50%;background:#C9A84C;color:#0A1F3D;display:grid;place-items:center;font-size:24px}
+.readme:hover{background:#0A1F3D}.readme.on{background:#DB2F30;box-shadow:0 3px 0 #8f1c1c}
+.readme.small{font-size:15px;padding:9px 18px 9px 10px;margin:4px 0 12px;display:flex;width:max-content}.readme.small .ic{width:30px;height:30px;font-size:17px}
+.ch.reading{border-color:#C9A84C;background:#fff6d9;box-shadow:0 0 0 4px #C9A84C}
+.pfig{display:flex;justify-content:center;margin:4px 0 10px}
+.hint{font-family:Arial,sans-serif;font-size:16px;color:#0047BA;margin:8px 0 0}
+.fig svg text{user-select:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,168,76,.7)}70%{box-shadow:0 0 0 14px rgba(201,168,76,0)}100%{box-shadow:0 0 0 0 rgba(201,168,76,0)}}
+.readme.first{animation:pulse 1.6s infinite}
+</style></head><body>
+<div class="masthead"><div class="kc"><span>KC</span></div><div><div class="wm">KingCretot Experience</div><div class="tg"><span class="e">EDUCATE</span> <span class="m">&middot; EMPOWER &middot;</span> <span class="x">EXCEL</span></div></div><div class="mtitle">%%TITLE%%</div></div>
+<div class="tricolor"><div style="background:#0047BA"></div><div style="background:#C9A84C"></div><div style="background:#DB2F30"></div></div>
+<main><div class="card" id="card"></div></main>
+<footer>KingCretot Experience, LLC &middot; PO Box 2322, Arcadia, FL 34265 &middot; kingcretot.com</footer>
+<script>var DATA=%%DATA%%;
+var Q=DATA.items, idx=-1, ans={}, t0=null, name='', used={}, pused={};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+var KEYS='ABCD';
+/* ---------- read aloud: question, a pause, then each choice while it lights up ---------- */
+var au=null, seq=0, tmr=null;
+function stopRead(){seq++;if(au){au.pause();au=null;}clearTimeout(tmr);document.querySelectorAll('.ch.reading').forEach(function(b){b.classList.remove('reading');});
+  document.querySelectorAll('.readme.on').forEach(function(b){b.classList.remove('on');b.querySelector('.lb').textContent=b.dataset.label;b.querySelector('.ic').textContent='🔊';});}
+function playOne(src,my,done){au=new Audio(src);au.onended=function(){if(my===seq)done();};
+  au.onerror=function(){if(my!==seq)return;var m=document.getElementById('amsg');if(m)m.innerHTML='<div class="amsg">The sound isn’t working right now. Ask a grown-up for help, or read it yourself.</div>';stopRead();};
+  au.play().catch(function(){if(my===seq){var m=document.getElementById('amsg');if(m)m.innerHTML='<div class="amsg">Tap the button again to hear it.</div>';stopRead();}});}
+function wait(ms,my,fn){tmr=setTimeout(function(){if(my===seq)fn();},ms);}
+function startBtn(btn){btn.classList.add('on');btn.classList.remove('first');btn.querySelector('.lb').textContent='Stop';btn.querySelector('.ic').textContent='⏹';}
+function readQ(btn){
+  if(btn.classList.contains('on')){stopRead();return;}
+  stopRead();var my=++seq;startBtn(btn);used[idx]=true;
+  var q=Q[idx],opts=document.querySelectorAll('.ch');
+  playOne(q.qa,my,function(){
+    if(q.type!=='mc'){stopRead();return;}
+    if(!q.oa.length){wait(700,my,function(){playOne(DATA.noOptAudio,my,stopRead);});return;}
+    wait(1300,my,function(){var i=0;(function nxt(){
+      opts.forEach(function(b){b.classList.remove('reading');});
+      if(i>=q.oa.length){stopRead();return;}
+      var b=opts[i];if(b){b.classList.add('reading');b.scrollIntoView({block:'nearest',behavior:'smooth'});}
+      playOne(q.oa[i],my,function(){i++;wait(550,my,nxt);});})();});
+  });
+}
+function readP(btn,k){if(btn.classList.contains('on')){stopRead();return;}stopRead();var my=++seq;startBtn(btn);pused[k]=true;playOne(DATA.passages[k].pa,my,stopRead);}
+function readW(btn){if(btn.classList.contains('on')){stopRead();return;}stopRead();var my=++seq;startBtn(btn);playOne(DATA.welcomeAudio,my,stopRead);}
+function rbtn(label,onclick,cls){return '<button class="readme '+(cls||'')+'" data-label="'+label+'" onclick="'+onclick+'"><span class="ic">🔊</span><span class="lb">'+label+'</span></button>';}
+/* ---------- pages ---------- */
+function show(){
+  var c=document.getElementById('card'), total=Q.length;
+  var bar='<div class="prog"><span>'+(idx<0?'Start':idx>=total?'Finish':'Question '+(idx+1)+' of '+total)+'</span><div class="bar"><i style="width:'+Math.max(0,Math.min(100,(idx+1)/total*100))+'%"></i></div></div>';
+  if(idx<0){
+    c.innerHTML=bar+'<h1>'+DATA.title+'</h1>'+rbtn('Read it to me','readW(this)','first')+'<div id="amsg"></div>'+DATA.welcome+
+      '<div style="margin:18px 0 6px;font-family:Arial,sans-serif;font-weight:bold;font-size:12px;letter-spacing:1px;color:#0A1F3D">YOUR FIRST AND LAST NAME</div>'+
+      '<input type="text" id="nm" value="'+esc(name)+'" autocomplete="off"><div class="nav"><span></span><button class="next go" onclick="start()">Start ▶</button></div>';
+    return;
+  }
+  if(idx>=total){
+    var skipped=Q.filter(function(q,i){return q.type!=='write'&&(ans[i]===undefined||ans[i]==='');}).length;
+    c.innerHTML=bar+'<h1>You made it to the end!</h1><p class="lead">'+(skipped?'You skipped '+skipped+' question'+(skipped>1?'s':'')+'. You can tap <b>Back</b> to try '+(skipped>1?'them':'it')+', or send your answers now.':'Great work! You answered every question.')+'</p>'+
+      '<p class="lead">When you are ready, tap <b>Send my answers</b>.</p><div class="nav"><button class="back" onclick="go(-1)">Back</button><button class="next go" id="sendBtn" onclick="submitAll()">Send my answers</button></div><p class="note" id="sm"></p>';
+    return;
+  }
+  var q=Q[idx], h=bar+'<div class="sec">'+q.sec+'</div>';
+  h+=rbtn('Read it to me','readQ(this)',idx===0?'first':'')+'<div id="amsg"></div>';
+  if(q.passage){var P=DATA.passages[q.passage];
+    h+='<div class="passage"><b>'+P.title+'</b>'+(P.fig?'<div class="pfig">'+P.fig+'</div>':'')+rbtn('Read the '+DATA.passageWord+' to me',"readP(this,'"+q.passage+"')",'small')+P.text+'</div>';}
+  if(q.fig) h+='<div class="fig">'+q.fig+'</div>';
+  h+='<h2>'+q.q+'</h2>';
+  if(q.type==='write'){
+    h+='<textarea id="wr" placeholder="Type your answer here..." oninput="saveW()">'+esc(ans[idx]||'')+'</textarea><div class="wc" id="wc"></div>';
+  } else {
+    var one=q.opts.some(function(o){return o.length>30;});
+    h+='<div class="choices'+(one?' one':'')+'">'+q.opts.map(function(o,i){return '<button class="ch'+(ans[idx]===i?' sel':'')+'" onclick="pick('+i+')"><span class="k">'+KEYS[i]+'</span><span>'+o+'</span></button>';}).join('')+'</div>';
+  }
+  h+='<div class="nav"><button class="back" onclick="go(-1)">Back</button><button class="next" onclick="go(1)">Next</button></div>';
+  c.innerHTML=h; if(q.type==='write')saveW(); window.scrollTo(0,0);
+}
+function start(){name=document.getElementById('nm').value.trim();if(!name){alert('Please type your name first.');return;}if(!t0)t0=new Date();go(1);}
+function go(n){stopRead();idx=Math.max(-1,Math.min(Q.length,idx+n));show();}
+function pick(i){ans[idx]=i;document.querySelectorAll('.ch').forEach(function(b,k){b.classList.toggle('sel',k===i);});}
+function saveW(){var v=document.getElementById('wr').value;ans[idx]=v;var w=v.trim()?v.trim().split(/\s+/).length:0;document.getElementById('wc').textContent=w+' word'+(w===1?'':'s');}
+function submitAll(){
+  var btn=document.getElementById('sendBtn'),sm=document.getElementById('sm');btn.disabled=true;sm.textContent='Sending...';
+  var secs={},log=[],correct=0,mc=0,skipped=[];
+  Q.forEach(function(q,i){
+    if(!secs[q.sec])secs[q.sec]={c:0,n:0};
+    if(q.type==='write')return;
+    mc++;secs[q.sec].n++;var a=ans[i];
+    var ok=a===q.a; if(ok){correct++;secs[q.sec].c++;}
+    if(a===undefined)skipped.push(i+1);
+    log.push('Q'+(i+1)+' ['+q.sec+'] '+(a===undefined?'SKIPPED':(ok?'correct':'WRONG'))+(used[i]?' (read aloud)':'')+' | '+q.plain+' | chose: '+(a===undefined?'-':q.opts[a].replace(/<[^>]+>/g,''))+' | answer: '+q.opts[q.a].replace(/<[^>]+>/g,''));
+  });
+  var mins=t0?Math.round((new Date()-t0)/60000):0;
+  var ru=Object.keys(used).map(function(k){return +k+1;}).sort(function(a,b){return a-b;});
+  var p={_subject:DATA.subject+' — '+name, student:name, diagnostic:DATA.title, submitted:new Date().toLocaleString('en-US',{timeZone:'America/New_York'})+' ET', minutes_taken:mins,
+    score_total:correct+' / '+mc+' ('+Math.round(correct/mc*100)+'%)', skipped:skipped.length?skipped.join(', '):'none',
+    read_aloud_used_on:ru.length?'Q'+ru.join(', Q'):'none',
+    passages_read_aloud:Object.keys(DATA.passages).map(function(k){return DATA.passages[k].title+': '+(pused[k]?'yes':'no');}).join(' · ')};
+  Object.keys(secs).forEach(function(s){if(secs[s].n)p['section: '+s]=secs[s].c+' / '+secs[s].n;});
+  Q.forEach(function(q,i){if(q.type==='write'){var v=(ans[i]||'').trim();p[q.key]=v||'(left blank)';p[q.key+' word count']=v?v.split(/\s+/).length:0;}});
+  p.answer_log=log.join('\n');
+  fetch(DATA.formspree,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(p)})
+  .then(function(r){if(!r.ok)throw 0;document.getElementById('card').innerHTML='<h1>All done, '+esc(name.split(' ')[0])+'!</h1><p class="lead">Your answers were sent to KingCretot Experience. Thank you for working so hard. You can close this page now.</p>';})
+  .catch(function(){btn.disabled=false;sm.innerHTML='<span style="color:#DB2F30">Your answers didn’t send. Check the internet connection and tap Send my answers again.</span>';});
+}
+show();
+</script><div id="kce-legal" style="display:block;clear:both;box-sizing:border-box;width:100%;margin:0;padding:10px 16px;background:#0A1F3D;color:#C9A84C;font:12px/1.4 Arial,sans-serif;text-align:center">&copy; 2026 KingCretot Experience. All rights reserved. Licensed for KCE students only. Do not copy, share or distribute.</div><script>(function(){var e=document.getElementById("kce-legal");if(!e)return;function place(){var r=document.documentElement,b=document.body,t=null,best=0,a=b?b.getElementsByTagName("*"):[];for(var i=0;i<a.length;i++){var x=a[i];if(x===e||e.contains(x))continue;if(x.scrollHeight>x.clientHeight+20&&x.clientHeight>innerHeight*0.5&&x.clientWidth>innerWidth*0.5){var o=getComputedStyle(x).overflowY;if((o==="auto"||o==="scroll")&&x.clientHeight*x.clientWidth>best){best=x.clientHeight*x.clientWidth;t=x}}}if(!t&&b){var bs=getComputedStyle(b),hs=getComputedStyle(r);if(/(hidden|clip)/.test(hs.overflowY)||(/(auto|scroll)/.test(bs.overflowY)&&b.scrollHeight>b.clientHeight+1))t=b;else t=r}if(t&&e.parentNode!==t)t.appendChild(e);var h=0;for(var j=0;j<a.length;j++){var s=getComputedStyle(a[j]);if(s.position==="fixed"&&s.display!=="none"&&s.visibility!=="hidden"&&!e.contains(a[j])){var q=a[j].getBoundingClientRect();if(q.height>0&&q.height<200&&q.bottom>=innerHeight-2&&q.width>innerWidth*0.5)h=Math.max(h,q.height)}}e.style.marginBottom=h?h+"px":"0"}if(document.readyState==="complete")setTimeout(place,50);else addEventListener("load",function(){setTimeout(place,50)})})();</script>
+</body></html>
